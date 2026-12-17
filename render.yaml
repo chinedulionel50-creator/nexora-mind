@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: nexora-mind
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 2 --bind 0.0.0.0:$PORT
+    disk:
+      name: nexora-mind-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "1"
+      - key: DATABASE_PATH
+        value: /var/data/nexora_mind.sqlite3
+      - key: PYTHON_VERSION
+        value: 3.11.9
